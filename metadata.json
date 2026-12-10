@@ -1,0 +1,6 @@
+{
+  "name": "ZSFilm Production",
+  "description": "Explore ZSFilm Production, a modelling agency and professional modelling portfolio studio located in Regent Park, Kolkata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

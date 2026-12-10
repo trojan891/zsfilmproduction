@@ -1,0 +1,342 @@
+{
+  "entities": {
+    "ModelProfile": {
+      "title": "ModelProfile",
+      "description": "Published or draft modelling talent profile managed by ZSFilm Production.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "category": { "type": "string", "enum": ["Men", "Women", "New Faces"] },
+        "categories": { "type": "array" },
+        "bio": { "type": "string", "maxLength": 1200 },
+        "experience": { "type": "string", "maxLength": 120 },
+        "height": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 120 },
+        "coverImage": { "type": "string", "maxLength": 260000 },
+        "gallery": { "type": "array" },
+        "isPublished": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "consentConfirmed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "category", "bio", "experience", "coverImage", "isPublished", "consentConfirmed", "createdAt", "updatedAt"]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Editorial photograph entry displayed in the ZSFilm Production portfolio.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Fashion", "Portraits", "Studio", "Editorial", "Behind the Scenes"] },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 260000 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "credits": { "type": "string", "maxLength": 240 },
+        "orderIndex": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "imageUrl", "orderIndex", "isPublished", "createdAt", "updatedAt"]
+    },
+    "CastingCall": {
+      "title": "CastingCall",
+      "description": "Verified casting call or audition notice published by ZSFilm Production.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "requirements": { "type": "string", "maxLength": 1000 },
+        "location": { "type": "string", "maxLength": 140 },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Open", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "description", "status", "createdAt", "updatedAt"]
+    },
+    "ModelApplication": {
+      "title": "ModelApplication",
+      "description": "Private modelling application submitted through the multi-step form.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "age": { "type": "number" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "experienceLevel": { "type": "string", "maxLength": 80 },
+        "categories": { "type": "array" },
+        "portfolioLink": { "type": "string", "maxLength": 300 },
+        "introduction": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "headshotName": { "type": "string", "maxLength": 180 },
+        "fullLengthName": { "type": "string", "maxLength": 180 },
+        "existingPortfolioName": { "type": "string", "maxLength": 180 },
+        "privacyConsent": { "type": "boolean" },
+        "photoPermissionConsent": { "type": "boolean" },
+        "isUnder18": { "type": "boolean" },
+        "guardianName": { "type": "string", "maxLength": 120 },
+        "guardianContact": { "type": "string", "maxLength": 120 },
+        "guardianConsent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Pending", "Under Review", "Shortlisted", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "age", "city", "email", "phone", "experienceLevel", "categories", "introduction", "headshotName", "fullLengthName", "privacyConsent", "photoPermissionConsent", "isUnder18", "guardianConsent", "status", "createdAt", "updatedAt"]
+    },
+    "ContactEnquiry": {
+      "title": "ContactEnquiry",
+      "description": "Private customer or booking enquiry submitted via the contact form.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "serviceInterest": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "privacyConsent": { "type": "boolean" },
+        "isRead": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["New", "In Progress", "Responded", "Archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "serviceInterest", "message", "privacyConsent", "isRead", "status", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Configurable business and contact settings for ZSFilm Production.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 120 },
+        "displayLogo": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "workingHours": { "type": "string", "maxLength": 140 },
+        "phoneNumber": { "type": "string", "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "whatsappMessage": { "type": "string", "maxLength": 400 },
+        "email": { "type": "string", "maxLength": 160 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "googleMapsUrl": { "type": "string", "maxLength": 500 },
+        "reviewsListingUrl": { "type": "string", "maxLength": 300 },
+        "showFloatingContactWidget": { "type": "boolean" },
+        "heroKicker": { "type": "string", "maxLength": 160 },
+        "heroTagline": { "type": "string", "maxLength": 160 },
+        "heroImage": { "type": "string", "maxLength": 260000 },
+        "campaignImage": { "type": "string", "maxLength": 260000 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 300 },
+        "enableOptionalServices": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "displayLogo", "address", "workingHours", "updatedAt"]
+    },
+    "CmsDocument": {
+      "title": "CmsDocument",
+      "description": "Published or draft visual CMS configuration payload stored as bounded JSON.",
+      "type": "object",
+      "properties": {
+        "payload": { "type": "string", "maxLength": 750000 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["payload", "updatedAt"]
+    },
+    "CmsVersion": {
+      "title": "CmsVersion",
+      "description": "Saved version snapshot of the visual CMS configuration for restoration.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "payload": { "type": "string", "maxLength": 750000 },
+        "createdBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "status", "payload", "createdBy", "createdAt"]
+    },
+    "MediaFile": {
+      "title": "MediaFile",
+      "description": "Uploaded and optimized media asset stored in the central Media Library.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Hero Images", "Models", "Portfolio", "Services", "Banners", "Offers", "Behind the Scenes", "Logos", "Other"] },
+        "url": { "type": "string", "maxLength": 260000 },
+        "mimeType": { "type": "string", "maxLength": 60 },
+        "sizeBytes": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "alt": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "url", "mimeType", "sizeBytes", "width", "height", "createdAt", "updatedAt"]
+    },
+    "StudioService": {
+      "title": "StudioService",
+      "description": "Managed studio service card displayed on the Home and Services pages.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "string", "maxLength": 10 },
+        "title": { "type": "string", "maxLength": 140 },
+        "shortDescription": { "type": "string", "maxLength": 400 },
+        "details": { "type": "string", "maxLength": 1500 },
+        "deliverables": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 260000 },
+        "isOptional": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "orderIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["index", "title", "shortDescription", "details", "imageUrl", "isPublished", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "ReviewEntry": {
+      "title": "ReviewEntry",
+      "description": "Curated review or listing feedback summary managed by studio admin.",
+      "type": "object",
+      "properties": {
+        "author": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 800 },
+        "rating": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "orderIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["author", "date", "summary", "rating", "isPublished", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "PromotionalPopup": {
+      "title": "PromotionalPopup",
+      "description": "Scheduled promotional offer popup with targeting, templates, and analytics.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "template": { "type": "string", "enum": ["editorial-split", "minimal-center", "cinematic-campaign"] },
+        "badgeText": { "type": "string", "maxLength": 80 },
+        "heading": { "type": "string", "maxLength": 160 },
+        "subheading": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "discountBadge": { "type": "string", "maxLength": 60 },
+        "promoCode": { "type": "string", "maxLength": 40 },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "ctaLink": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 260000 },
+        "mobileImageUrl": { "type": "string", "maxLength": 260000 },
+        "backgroundColor": { "type": "string", "maxLength": 30 },
+        "textColor": { "type": "string", "maxLength": 30 },
+        "dimension": { "type": "string", "enum": ["compact", "standard", "wide"] },
+        "showCountdown": { "type": "boolean" },
+        "animation": { "type": "string", "enum": ["fade", "slide-up", "scale"] },
+        "showCloseButton": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "endDate": { "type": "string", "maxLength": 20 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["Draft", "Scheduled", "Active", "Expired", "Disabled"] },
+        "triggerType": { "type": "string", "enum": ["immediate", "delay", "scroll"] },
+        "triggerDelaySeconds": { "type": "number" },
+        "triggerScrollPercent": { "type": "number" },
+        "deviceTarget": { "type": "string", "enum": ["all", "desktop", "mobile"] },
+        "targetPages": { "type": "array" },
+        "frequency": { "type": "string", "enum": ["session", "daily", "every_visit"] },
+        "priority": { "type": "number" },
+        "impressions": { "type": "number" },
+        "ctaClicks": { "type": "number" },
+        "dismissals": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "template", "heading", "ctaLabel", "ctaLink", "enabled", "status", "priority", "impressions", "ctaClicks", "dismissals", "createdAt", "updatedAt"]
+    },
+    "AdminActivityLog": {
+      "title": "AdminActivityLog",
+      "description": "Audit trail of admin CMS, publishing, media, and settings actions.",
+      "type": "object",
+      "properties": {
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 120 },
+        "target": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorEmail", "action", "target", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized agency administrator record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/models/{modelId}": {
+      "schema": { "$ref": "#/entities/ModelProfile" },
+      "description": "Modelling talent profiles. Public can read published records; only admins can manage."
+    },
+    "/portfolio/{itemId}": {
+      "schema": { "$ref": "#/entities/PortfolioItem" },
+      "description": "Portfolio gallery photography entries. Public can read published records; only admins can manage."
+    },
+    "/castings/{castingId}": {
+      "schema": { "$ref": "#/entities/CastingCall" },
+      "description": "Casting calls. Public can read Open calls; only admins can manage."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ModelApplication" },
+      "description": "Private model applications containing PII. Public write-only create; strictly admin-only read/update/delete."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/ContactEnquiry" },
+      "description": "Private contact and booking enquiries containing PII. Public write-only create; strictly admin-only read/update/delete."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Central site and contact configuration (/settings/site). Public read; admin-only write."
+    },
+    "/cms/{docId}": {
+      "schema": { "$ref": "#/entities/CmsDocument" },
+      "description": "Visual Website Editor CMS documents (/cms/published is public read, /cms/draft is admin-only)."
+    },
+    "/cms_versions/{versionId}": {
+      "schema": { "$ref": "#/entities/CmsVersion" },
+      "description": "Version history snapshots for Visual Website Editor. Strictly admin-only."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaFile" },
+      "description": "Central Media Library assets. Admin-managed; public read allowed for published media lookup."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/StudioService" },
+      "description": "Managed studio services. Public read published services; admin-only write."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReviewEntry" },
+      "description": "Managed reviews and feedback summaries. Public read published entries; admin-only write."
+    },
+    "/popups/{popupId}": {
+      "schema": { "$ref": "#/entities/PromotionalPopup" },
+      "description": "Promotional popups. Public can read enabled popups and increment analytics counters by +1; admin-only full management."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminActivityLog" },
+      "description": "Admin activity audit log. Strictly admin-only."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role directory. Strictly admin-only read and write."
+    }
+  }
+}

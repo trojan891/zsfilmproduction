@@ -1,0 +1,606 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 1: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrapAdmin() {
+      return isVerifiedEmail() && request.auth.token.email == 'mrvenomn99@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrapAdmin() || (
+        isVerifiedEmail() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isStringBounded(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidStringArray(arr, maxItems) {
+      return arr is list && arr.size() <= maxItems && (arr.size() == 0 || arr[0] is string);
+    }
+
+    // Validation Blueprints
+    function isValidModelProfile(data) {
+      return data.keys().hasAll([
+          'name', 'slug', 'category', 'bio', 'experience', 'coverImage',
+          'isPublished', 'consentConfirmed', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'slug', 'category', 'categories', 'bio', 'experience',
+          'height', 'location', 'coverImage', 'gallery', 'isPublished',
+          'isDemo', 'consentConfirmed', 'createdAt', 'updatedAt'
+        ])
+        && isStringBounded(data.name, 1, 120)
+        && isStringBounded(data.slug, 1, 120)
+        && data.slug.matches('^[a-z0-9-]+$')
+        && data.category in ['Men', 'Women', 'New Faces']
+        && (!('categories' in data) || isValidStringArray(data.categories, 8))
+        && isStringBounded(data.bio, 0, 1200)
+        && isStringBounded(data.experience, 0, 120)
+        && isValidOptionalString(data, 'height', 40)
+        && isValidOptionalString(data, 'location', 120)
+        && isStringBounded(data.coverImage, 1, 260000)
+        && (!('gallery' in data) || isValidStringArray(data.gallery, 12))
+        && data.isPublished is bool
+        && (!('isDemo' in data) || data.isDemo is bool)
+        && data.consentConfirmed is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPortfolioItem(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'imageUrl', 'orderIndex', 'isPublished', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'category', 'imageUrl', 'caption', 'credits',
+          'orderIndex', 'isPublished', 'isDemo', 'createdAt', 'updatedAt'
+        ])
+        && isStringBounded(data.title, 1, 140)
+        && data.category in ['Fashion', 'Portraits', 'Studio', 'Editorial', 'Behind the Scenes']
+        && isStringBounded(data.imageUrl, 1, 260000)
+        && isValidOptionalString(data, 'caption', 500)
+        && isValidOptionalString(data, 'credits', 240)
+        && data.orderIndex is number
+        && data.orderIndex >= 0
+        && data.orderIndex <= 10000
+        && data.isPublished is bool
+        && (!('isDemo' in data) || data.isDemo is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCastingCall(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'description', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'category', 'description', 'requirements', 'location',
+          'deadline', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isStringBounded(data.title, 1, 160)
+        && isStringBounded(data.category, 1, 80)
+        && isStringBounded(data.description, 1, 1500)
+        && isValidOptionalString(data, 'requirements', 1000)
+        && isValidOptionalString(data, 'location', 140)
+        && isValidOptionalString(data, 'deadline', 40)
+        && data.status in ['Open', 'Closed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidModelApplication(data) {
+      return data.keys().hasAll([
+          'fullName', 'age', 'city', 'email', 'phone', 'experienceLevel',
+          'categories', 'introduction', 'headshotName', 'fullLengthName',
+          'privacyConsent', 'photoPermissionConsent', 'isUnder18',
+          'guardianConsent', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'fullName', 'age', 'city', 'email', 'phone', 'experienceLevel',
+          'categories', 'portfolioLink', 'introduction', 'headshotName',
+          'fullLengthName', 'existingPortfolioName', 'privacyConsent',
+          'photoPermissionConsent', 'isUnder18', 'guardianName',
+          'guardianContact', 'guardianConsent', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isStringBounded(data.fullName, 2, 120)
+        && data.age is number
+        && data.age >= 13
+        && data.age <= 80
+        && isStringBounded(data.city, 2, 100)
+        && isStringBounded(data.email, 5, 160)
+        && isStringBounded(data.phone, 7, 30)
+        && isStringBounded(data.experienceLevel, 1, 80)
+        && isValidStringArray(data.categories, 8)
+        && data.categories.size() >= 1
+        && isValidOptionalString(data, 'portfolioLink', 300)
+        && isStringBounded(data.introduction, 10, 1500)
+        && isStringBounded(data.headshotName, 1, 180)
+        && isStringBounded(data.fullLengthName, 1, 180)
+        && isValidOptionalString(data, 'existingPortfolioName', 180)
+        && data.privacyConsent == true
+        && data.photoPermissionConsent == true
+        && data.isUnder18 is bool
+        && isValidOptionalString(data, 'guardianName', 120)
+        && isValidOptionalString(data, 'guardianContact', 120)
+        && data.guardianConsent is bool
+        && (!data.isUnder18 || (
+          data.guardianConsent == true &&
+          'guardianName' in data && isStringBounded(data.guardianName, 2, 120) &&
+          'guardianContact' in data && isStringBounded(data.guardianContact, 5, 120)
+        ))
+        && data.status in ['Pending', 'Under Review', 'Shortlisted', 'Rejected']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidContactEnquiry(data) {
+      return data.keys().hasAll([
+          'fullName', 'email', 'serviceInterest', 'message', 'privacyConsent',
+          'isRead', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'fullName', 'email', 'phone', 'serviceInterest', 'subject', 'message',
+          'privacyConsent', 'isRead', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isStringBounded(data.fullName, 2, 120)
+        && isStringBounded(data.email, 5, 160)
+        && isValidOptionalString(data, 'phone', 30)
+        && isStringBounded(data.serviceInterest, 2, 120)
+        && isValidOptionalString(data, 'subject', 160)
+        && isStringBounded(data.message, 5, 2000)
+        && data.privacyConsent == true
+        && data.isRead is bool
+        && data.status in ['New', 'In Progress', 'Responded', 'Archived']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll(['brandName', 'displayLogo', 'address', 'workingHours', 'updatedAt'])
+        && data.keys().hasOnly([
+          'brandName', 'displayLogo', 'address', 'workingHours', 'phoneNumber',
+          'whatsappNumber', 'whatsappMessage', 'email', 'instagramUrl', 'facebookUrl',
+          'youtubeUrl', 'googleMapsUrl', 'reviewsListingUrl', 'showFloatingContactWidget',
+          'heroKicker', 'heroTagline', 'heroImage', 'campaignImage',
+          'seoTitle', 'seoDescription', 'enableOptionalServices', 'updatedAt'
+        ])
+        && isStringBounded(data.brandName, 1, 120)
+        && isStringBounded(data.displayLogo, 1, 40)
+        && isStringBounded(data.address, 5, 300)
+        && isStringBounded(data.workingHours, 2, 140)
+        && isValidOptionalString(data, 'phoneNumber', 40)
+        && isValidOptionalString(data, 'whatsappNumber', 40)
+        && isValidOptionalString(data, 'whatsappMessage', 400)
+        && isValidOptionalString(data, 'email', 160)
+        && isValidOptionalString(data, 'instagramUrl', 300)
+        && isValidOptionalString(data, 'facebookUrl', 300)
+        && isValidOptionalString(data, 'youtubeUrl', 300)
+        && isValidOptionalString(data, 'googleMapsUrl', 500)
+        && isValidOptionalString(data, 'reviewsListingUrl', 300)
+        && (!('showFloatingContactWidget' in data) || data.showFloatingContactWidget is bool)
+        && isValidOptionalString(data, 'heroKicker', 160)
+        && isValidOptionalString(data, 'heroTagline', 160)
+        && isValidOptionalString(data, 'heroImage', 260000)
+        && isValidOptionalString(data, 'campaignImage', 260000)
+        && isValidOptionalString(data, 'seoTitle', 160)
+        && isValidOptionalString(data, 'seoDescription', 300)
+        && (!('enableOptionalServices' in data) || data.enableOptionalServices is bool)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCmsDoc(data) {
+      return data.keys().hasAll(['payload', 'updatedAt'])
+        && data.keys().hasOnly(['payload', 'updatedBy', 'updatedAt'])
+        && isStringBounded(data.payload, 2, 750000)
+        && isValidOptionalString(data, 'updatedBy', 160)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCmsVersion(data) {
+      return data.keys().hasAll(['label', 'status', 'payload', 'createdBy', 'createdAt'])
+        && data.keys().hasOnly(['label', 'status', 'payload', 'createdBy', 'createdAt'])
+        && isStringBounded(data.label, 1, 160)
+        && data.status in ['draft', 'published']
+        && isStringBounded(data.payload, 2, 750000)
+        && isStringBounded(data.createdBy, 1, 160)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidMediaFile(data) {
+      return data.keys().hasAll([
+          'name', 'category', 'url', 'mimeType', 'sizeBytes', 'width', 'height', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'category', 'url', 'mimeType', 'sizeBytes', 'width', 'height', 'alt', 'createdAt', 'updatedAt'
+        ])
+        && isStringBounded(data.name, 1, 180)
+        && data.category in [
+          'Hero Images', 'Models', 'Portfolio', 'Services',
+          'Banners', 'Offers', 'Behind the Scenes', 'Logos', 'Other'
+        ]
+        && isStringBounded(data.url, 1, 260000)
+        && isStringBounded(data.mimeType, 5, 60)
+        && data.sizeBytes is number && data.sizeBytes >= 0 && data.sizeBytes <= 10485760
+        && data.width is number && data.width >= 0 && data.width <= 12000
+        && data.height is number && data.height >= 0 && data.height <= 12000
+        && isValidOptionalString(data, 'alt', 240)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStudioService(data) {
+      return data.keys().hasAll([
+          'index', 'title', 'shortDescription', 'details', 'imageUrl', 'isPublished', 'orderIndex', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'index', 'title', 'shortDescription', 'details', 'deliverables', 'imageUrl',
+          'isOptional', 'isPublished', 'orderIndex', 'createdAt', 'updatedAt'
+        ])
+        && isStringBounded(data.index, 1, 10)
+        && isStringBounded(data.title, 1, 140)
+        && isStringBounded(data.shortDescription, 1, 400)
+        && isStringBounded(data.details, 1, 1500)
+        && (!('deliverables' in data) || isValidStringArray(data.deliverables, 12))
+        && isStringBounded(data.imageUrl, 1, 260000)
+        && (!('isOptional' in data) || data.isOptional is bool)
+        && data.isPublished is bool
+        && data.orderIndex is number && data.orderIndex >= 0 && data.orderIndex <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReviewEntry(data) {
+      return data.keys().hasAll([
+          'author', 'date', 'summary', 'rating', 'isPublished', 'orderIndex', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'author', 'date', 'summary', 'rating', 'isPublished', 'orderIndex', 'createdAt', 'updatedAt'
+        ])
+        && isStringBounded(data.author, 1, 120)
+        && isStringBounded(data.date, 1, 60)
+        && isStringBounded(data.summary, 3, 800)
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.isPublished is bool
+        && data.orderIndex is number && data.orderIndex >= 0 && data.orderIndex <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPromotionalPopup(data) {
+      return data.keys().hasAll([
+          'name', 'template', 'heading', 'ctaLabel', 'ctaLink', 'enabled', 'status',
+          'priority', 'impressions', 'ctaClicks', 'dismissals', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'template', 'badgeText', 'heading', 'subheading', 'description',
+          'discountBadge', 'promoCode', 'ctaLabel', 'ctaLink', 'imageUrl', 'mobileImageUrl',
+          'backgroundColor', 'textColor', 'dimension', 'showCountdown', 'animation',
+          'showCloseButton', 'enabled', 'startDate', 'startTime', 'endDate', 'endTime',
+          'status', 'triggerType', 'triggerDelaySeconds', 'triggerScrollPercent',
+          'deviceTarget', 'targetPages', 'frequency', 'priority',
+          'impressions', 'ctaClicks', 'dismissals', 'createdAt', 'updatedAt'
+        ])
+        && isStringBounded(data.name, 1, 140)
+        && data.template in ['editorial-split', 'minimal-center', 'cinematic-campaign']
+        && isValidOptionalString(data, 'badgeText', 80)
+        && isStringBounded(data.heading, 1, 160)
+        && isValidOptionalString(data, 'subheading', 160)
+        && isValidOptionalString(data, 'description', 600)
+        && isValidOptionalString(data, 'discountBadge', 60)
+        && isValidOptionalString(data, 'promoCode', 40)
+        && isStringBounded(data.ctaLabel, 1, 80)
+        && isStringBounded(data.ctaLink, 1, 500)
+        && isValidOptionalString(data, 'imageUrl', 260000)
+        && isValidOptionalString(data, 'mobileImageUrl', 260000)
+        && isValidOptionalString(data, 'backgroundColor', 30)
+        && isValidOptionalString(data, 'textColor', 30)
+        && (!('dimension' in data) || data.dimension in ['compact', 'standard', 'wide'])
+        && (!('showCountdown' in data) || data.showCountdown is bool)
+        && (!('animation' in data) || data.animation in ['fade', 'slide-up', 'scale'])
+        && (!('showCloseButton' in data) || data.showCloseButton is bool)
+        && data.enabled is bool
+        && isValidOptionalString(data, 'startDate', 20)
+        && isValidOptionalString(data, 'startTime', 10)
+        && isValidOptionalString(data, 'endDate', 20)
+        && isValidOptionalString(data, 'endTime', 10)
+        && data.status in ['Draft', 'Scheduled', 'Active', 'Expired', 'Disabled']
+        && (!('triggerType' in data) || data.triggerType in ['immediate', 'delay', 'scroll'])
+        && (!('triggerDelaySeconds' in data) || (data.triggerDelaySeconds is number && data.triggerDelaySeconds >= 0 && data.triggerDelaySeconds <= 300))
+        && (!('triggerScrollPercent' in data) || (data.triggerScrollPercent is number && data.triggerScrollPercent >= 0 && data.triggerScrollPercent <= 100))
+        && (!('deviceTarget' in data) || data.deviceTarget in ['all', 'desktop', 'mobile'])
+        && (!('targetPages' in data) || isValidStringArray(data.targetPages, 20))
+        && (!('frequency' in data) || data.frequency in ['session', 'daily', 'every_visit'])
+        && data.priority is number && data.priority >= 1 && data.priority <= 100
+        && data.impressions is number && data.impressions >= 0
+        && data.ctaClicks is number && data.ctaClicks >= 0
+        && data.dismissals is number && data.dismissals >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPopupAnalyticsBump() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['impressions', 'ctaClicks', 'dismissals', 'updatedAt'])
+        && incoming().impressions >= existing().impressions
+        && incoming().impressions <= existing().impressions + 1
+        && incoming().ctaClicks >= existing().ctaClicks
+        && incoming().ctaClicks <= existing().ctaClicks + 1
+        && incoming().dismissals >= existing().dismissals
+        && incoming().dismissals <= existing().dismissals + 1
+        && incoming().updatedAt == request.time;
+    }
+
+    function isValidActivityLog(data) {
+      return data.keys().hasAll(['actorEmail', 'action', 'target', 'createdAt'])
+        && data.keys().hasOnly(['actorEmail', 'action', 'target', 'createdAt'])
+        && isStringBounded(data.actorEmail, 3, 160)
+        && isStringBounded(data.action, 2, 120)
+        && isStringBounded(data.target, 1, 200)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'addedAt'])
+        && data.keys().hasOnly(['email', 'role', 'addedAt'])
+        && isStringBounded(data.email, 5, 160)
+        && data.role == 'admin'
+        && data.addedAt is timestamp;
+    }
+
+    // 1. Models Collection
+    match /models/{modelId} {
+      allow get: if isValidId(modelId) && (existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isValidId(modelId)
+        && isValidModelProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(modelId)
+        && isValidModelProfile(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isValidId(modelId) && isAdmin();
+    }
+
+    // 2. Portfolio Collection
+    match /portfolio/{itemId} {
+      allow get: if isValidId(itemId) && (existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isValidId(itemId)
+        && isValidPortfolioItem(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(itemId)
+        && isValidPortfolioItem(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    // 3. Castings Collection
+    match /castings/{castingId} {
+      allow get: if isValidId(castingId) && (existing().status == 'Open' || isAdmin());
+      allow list: if resource.data.status == 'Open' || isAdmin();
+      allow create: if isValidId(castingId)
+        && isValidCastingCall(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(castingId)
+        && isValidCastingCall(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isValidId(castingId) && isAdmin();
+    }
+
+    // 4. Applications Collection (Strict PII Isolation: Admin-Only Reads)
+    match /applications/{applicationId} {
+      allow get: if isValidId(applicationId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(applicationId)
+        && isValidModelApplication(incoming())
+        && incoming().status == 'Pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(applicationId)
+        && isValidModelApplication(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && isAdmin();
+      allow delete: if isValidId(applicationId) && isAdmin();
+    }
+
+    // 5. Enquiries Collection (Strict PII Isolation: Admin-Only Reads)
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(enquiryId)
+        && isValidContactEnquiry(incoming())
+        && incoming().status == 'New'
+        && incoming().isRead == false
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(enquiryId)
+        && isValidContactEnquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'isRead', 'updatedAt'])
+        && isAdmin();
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+
+    // 6. Website & Contact Settings Collection
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && (settingId == 'site' || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(settingId)
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(settingId)
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    // 7. Visual CMS Published & Draft Config
+    match /cms/{docId} {
+      allow get: if isValidId(docId) && (docId == 'published' || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(docId)
+        && isValidCmsDoc(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(docId)
+        && isValidCmsDoc(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+
+    // 8. Visual CMS Version History
+    match /cms_versions/{versionId} {
+      allow get: if isValidId(versionId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(versionId)
+        && isValidCmsVersion(incoming())
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(versionId) && isAdmin();
+    }
+
+    // 9. Central Media Library
+    match /media/{mediaId} {
+      allow get: if isValidId(mediaId);
+      allow list: if isAdmin();
+      allow create: if isValidId(mediaId)
+        && isValidMediaFile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(mediaId)
+        && isValidMediaFile(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isValidId(mediaId) && isAdmin();
+    }
+
+    // 10. Managed Services
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId) && (existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isValidId(serviceId)
+        && isValidStudioService(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(serviceId)
+        && isValidStudioService(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isValidId(serviceId) && isAdmin();
+    }
+
+    // 11. Managed Reviews
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isValidId(reviewId)
+        && isValidReviewEntry(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(reviewId)
+        && isValidReviewEntry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    // 12. Promotional Offers & Popups
+    match /popups/{popupId} {
+      allow get: if isValidId(popupId) && (existing().enabled == true || isAdmin());
+      allow list: if resource.data.enabled == true || isAdmin();
+      allow create: if isValidId(popupId)
+        && isValidPromotionalPopup(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(popupId)
+        && isValidPromotionalPopup(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (isAdmin() || (existing().enabled == true && isValidPopupAnalyticsBump()));
+      allow delete: if isValidId(popupId) && isAdmin();
+    }
+
+    // 13. Admin Activity Logs
+    match /activity_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId)
+        && isValidActivityLog(incoming())
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(logId) && isAdmin();
+    }
+
+    // 14. Admins Role Registry
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(uid)
+        && isValidAdminUser(incoming())
+        && incoming().addedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(uid)
+        && isValidAdminUser(incoming())
+        && incoming().addedAt == existing().addedAt
+        && isAdmin();
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,770 @@
+import type { CmsSiteConfig, MediaFileItem, PromotionalPopup } from '../types';
+import { DEFAULT_WHATSAPP_MESSAGE, MEDIA_ASSETS } from './siteSettings';
+
+export const DEFAULT_CMS_CONFIG: CmsSiteConfig = {
+  navLabels: {
+    announcement: 'KOLKATA BASED MODELLING & PORTFOLIO STUDIO',
+    home: 'HOME',
+    about: 'ABOUT',
+    models: 'MODELS',
+    services: 'SERVICES',
+    portfolio: 'PORTFOLIO',
+    casting: 'CASTING',
+    contact: 'CONTACT',
+    joinUs: 'JOIN US',
+  },
+  seo: {
+    home: {
+      title: 'ZSFilm Production | Modelling Agency & Portfolio Studio in Kolkata',
+      description:
+        'Explore ZSFilm Production, a modelling agency and professional modelling portfolio studio located in Regent Park, Kolkata.',
+    },
+    about: {
+      title: 'About Us | ZSFilm Production Kolkata',
+      description:
+        'Learn about ZSFilm Production, a Kolkata-based modelling agency and professional portfolio studio located in Regent Park, Kolkata.',
+    },
+    models: {
+      title: 'Models Directory | ZSFilm Production Kolkata',
+      description:
+        'Explore Men, Women, and New Faces modelling profiles curated by ZSFilm Production in Kolkata.',
+    },
+    services: {
+      title: 'Services | ZSFilm Production Kolkata',
+      description:
+        'Modelling portfolio services, modelling agency services, professional portfolio photography, and career enquiries in Regent Park, Kolkata.',
+    },
+    portfolio: {
+      title: 'Portfolio | ZSFilm Production Kolkata',
+      description:
+        'Selected editorial, fashion, portrait, and studio photography showcase from ZSFilm Production in Kolkata.',
+    },
+    casting: {
+      title: 'Casting & Auditions | ZSFilm Production Kolkata',
+      description:
+        'View verified open casting calls or submit a general modelling enquiry to ZSFilm Production in Kolkata.',
+    },
+    contact: {
+      title: 'Contact Us | ZSFilm Production Regent Park, Kolkata',
+      description:
+        'Contact ZSFilm Production at 82, Regent Place, Regent Park, Kolkata – 700040 for modelling portfolios, agency services, and career enquiries.',
+    },
+  },
+  sections: [
+    // HOME SECTIONS
+    {
+      id: 'home-hero',
+      pageId: 'home',
+      label: 'Hero Banner',
+      visible: true,
+      order: 1,
+      background: 'canvas',
+      spacing: 'normal',
+      primaryCtaLabel: 'EXPLORE PORTFOLIO',
+      primaryCtaLink: '/portfolio',
+      secondaryCtaLabel: 'BECOME A MODEL',
+      secondaryCtaLink: '/apply',
+    },
+    {
+      id: 'home-categories',
+      pageId: 'home',
+      label: 'Modelling Categories Strip',
+      visible: true,
+      order: 2,
+      background: 'dark',
+      spacing: 'normal',
+    },
+    {
+      id: 'home-campaign',
+      pageId: 'home',
+      label: 'New Faces Campaign Banner',
+      visible: true,
+      order: 3,
+      background: 'banner',
+      spacing: 'normal',
+      primaryCtaLabel: 'START YOUR JOURNEY',
+      primaryCtaLink: '/apply',
+    },
+    {
+      id: 'home-highlights',
+      pageId: 'home',
+      label: 'Studio Highlights',
+      visible: true,
+      order: 4,
+      background: 'canvas',
+      spacing: 'normal',
+    },
+    {
+      id: 'home-models',
+      pageId: 'home',
+      label: 'Featured Models Roster',
+      visible: true,
+      order: 5,
+      background: 'surface',
+      spacing: 'normal',
+      primaryCtaLabel: 'VIEW ALL MODELS',
+      primaryCtaLink: '/models',
+    },
+    {
+      id: 'home-about',
+      pageId: 'home',
+      label: 'About ZSFilm Split Section',
+      visible: true,
+      order: 6,
+      background: 'canvas',
+      spacing: 'normal',
+      primaryCtaLabel: 'DISCOVER OUR STORY',
+      primaryCtaLink: '/about',
+    },
+    {
+      id: 'home-services',
+      pageId: 'home',
+      label: 'Our Services Showcase',
+      visible: true,
+      order: 7,
+      background: 'surface',
+      spacing: 'normal',
+      primaryCtaLabel: 'ALL SERVICES',
+      primaryCtaLink: '/services',
+    },
+    {
+      id: 'home-portfolio',
+      pageId: 'home',
+      label: 'Selected Work Portfolio',
+      visible: true,
+      order: 8,
+      background: 'canvas',
+      spacing: 'normal',
+      primaryCtaLabel: 'FULL GALLERY',
+      primaryCtaLink: '/portfolio',
+    },
+    {
+      id: 'home-casting',
+      pageId: 'home',
+      label: 'Casting & Opportunities',
+      visible: true,
+      order: 9,
+      background: 'dark',
+      spacing: 'normal',
+      primaryCtaLabel: 'APPLY NOW',
+      primaryCtaLink: '/apply',
+      secondaryCtaLabel: 'ENQUIRE ABOUT CASTING',
+      secondaryCtaLink: '/contact?service=Casting+%26+Auditions+Enquiry',
+    },
+    {
+      id: 'home-reviews',
+      pageId: 'home',
+      label: 'Reviews & Ratings',
+      visible: true,
+      order: 10,
+      background: 'surface',
+      spacing: 'normal',
+    },
+    {
+      id: 'home-contact',
+      pageId: 'home',
+      label: 'Contact & Studio Location',
+      visible: true,
+      order: 11,
+      background: 'canvas',
+      spacing: 'normal',
+    },
+    // ABOUT SECTIONS
+    {
+      id: 'about-header',
+      pageId: 'about',
+      label: 'About Header',
+      visible: true,
+      order: 1,
+      background: 'canvas',
+      spacing: 'normal',
+    },
+    {
+      id: 'about-identity',
+      pageId: 'about',
+      label: 'Studio Identity Split',
+      visible: true,
+      order: 2,
+      background: 'surface',
+      spacing: 'normal',
+    },
+    {
+      id: 'about-pillars',
+      pageId: 'about',
+      label: 'How We Work Pillars',
+      visible: true,
+      order: 3,
+      background: 'canvas',
+      spacing: 'normal',
+    },
+    {
+      id: 'about-cta',
+      pageId: 'about',
+      label: 'Studio CTA Banner',
+      visible: true,
+      order: 4,
+      background: 'dark',
+      spacing: 'normal',
+      primaryCtaLabel: 'Become a Model',
+      primaryCtaLink: '/apply',
+      secondaryCtaLabel: 'Contact Studio',
+      secondaryCtaLink: '/contact',
+    },
+    // MODELS SECTIONS
+    {
+      id: 'models-header',
+      pageId: 'models',
+      label: 'Models Directory Header',
+      visible: true,
+      order: 1,
+      background: 'canvas',
+      spacing: 'normal',
+      primaryCtaLabel: 'Apply to Join Roster',
+      primaryCtaLink: '/apply',
+    },
+    {
+      id: 'models-grid',
+      pageId: 'models',
+      label: 'Models Filter & Grid',
+      visible: true,
+      order: 2,
+      background: 'canvas',
+      spacing: 'normal',
+    },
+    // SERVICES SECTIONS
+    {
+      id: 'services-header',
+      pageId: 'services',
+      label: 'Services Header',
+      visible: true,
+      order: 1,
+      background: 'canvas',
+      spacing: 'normal',
+    },
+    {
+      id: 'services-list',
+      pageId: 'services',
+      label: 'Services Showcase List',
+      visible: true,
+      order: 2,
+      background: 'canvas',
+      spacing: 'normal',
+    },
+    // PORTFOLIO SECTIONS
+    {
+      id: 'portfolio-header',
+      pageId: 'portfolio',
+      label: 'Portfolio Header',
+      visible: true,
+      order: 1,
+      background: 'canvas',
+      spacing: 'normal',
+      primaryCtaLabel: 'Book Portfolio Session',
+      primaryCtaLink: '/contact?service=Modelling+Portfolio+Services',
+    },
+    {
+      id: 'portfolio-gallery',
+      pageId: 'portfolio',
+      label: 'Portfolio Gallery Grid',
+      visible: true,
+      order: 2,
+      background: 'canvas',
+      spacing: 'normal',
+    },
+    // CASTING SECTIONS
+    {
+      id: 'casting-hero',
+      pageId: 'casting',
+      label: 'Casting Hero Banner',
+      visible: true,
+      order: 1,
+      background: 'dark',
+      spacing: 'normal',
+      primaryCtaLabel: 'Apply Now',
+      primaryCtaLink: '/apply',
+      secondaryCtaLabel: 'Enquire About Casting',
+      secondaryCtaLink: '/contact?service=Casting+%26+Auditions+Enquiry',
+    },
+    {
+      id: 'casting-listings',
+      pageId: 'casting',
+      label: 'Open Casting Listings',
+      visible: true,
+      order: 2,
+      background: 'canvas',
+      spacing: 'normal',
+    },
+    // CONTACT SECTIONS
+    {
+      id: 'contact-header',
+      pageId: 'contact',
+      label: 'Contact Header',
+      visible: true,
+      order: 1,
+      background: 'canvas',
+      spacing: 'normal',
+    },
+    {
+      id: 'contact-main',
+      pageId: 'contact',
+      label: 'Contact Details, Map & Form',
+      visible: true,
+      order: 2,
+      background: 'canvas',
+      spacing: 'normal',
+    },
+  ],
+  texts: {
+    // Global / Footer
+    'global.announcement': { value: 'KOLKATA BASED MODELLING & PORTFOLIO STUDIO' },
+    'global.footerCopyright': { value: '© ZSFilm Production. All rights reserved.' },
+    // Home Hero
+    'home.hero.kicker': { value: 'WHERE TALENT\nMEETS\nOPPORTUNITY.' },
+    'home.hero.location': { value: 'REGENT PARK · KOLKATA' },
+    'home.hero.headline': { value: 'ZSFILM' },
+    'home.hero.tagline': { value: 'FASHION\nTALENT\nCREATIVITY' },
+    // Home Categories
+    'home.cat.men.title': { value: 'MEN' },
+    'home.cat.men.desc': { value: 'Discover male modelling portfolios.' },
+    'home.cat.men.cta': { value: 'EXPLORE MEN' },
+    'home.cat.women.title': { value: 'WOMEN' },
+    'home.cat.women.desc': { value: 'Discover female modelling portfolios.' },
+    'home.cat.women.cta': { value: 'EXPLORE WOMEN' },
+    'home.cat.newfaces.title': { value: 'NEW FACES' },
+    'home.cat.newfaces.desc': { value: 'Discover emerging modelling talent.' },
+    'home.cat.newfaces.cta': { value: 'DISCOVER TALENT' },
+    // Home Campaign
+    'home.campaign.kicker': { value: 'DISCOVER YOUR POTENTIAL' },
+    'home.campaign.headline': { value: 'NEW\nFACES.\nNEW\nPOSSIBILITIES.' },
+    'home.campaign.body': {
+      value:
+        'Explore your potential in modelling with professional portfolio services and a platform to showcase your talent.',
+    },
+    // Home Highlights
+    'home.highlights.1.title': { value: 'PROFESSIONAL PORTFOLIOS' },
+    'home.highlights.1.sub': { value: 'Showcase your talent.' },
+    'home.highlights.2.title': { value: 'CREATIVE TEAM' },
+    'home.highlights.2.sub': { value: 'Bring your ideas to life.' },
+    'home.highlights.3.title': { value: 'MODELLING OPPORTUNITIES' },
+    'home.highlights.3.sub': { value: 'Explore available opportunities.' },
+    'home.highlights.4.title': { value: 'CLIENT FEEDBACK' },
+    'home.highlights.4.sub': { value: '4.8/5 listed rating.' },
+    // Home Featured Models
+    'home.models.kicker': { value: 'TALENT ROSTER' },
+    'home.models.headline': { value: 'THE FACES OF ZSFILM' },
+    // Home About
+    'home.about.kicker': { value: 'ABOUT ZSFILM' },
+    'home.about.headline': { value: 'EVERY FACE\nHAS A STORY.' },
+    'home.about.body': {
+      value:
+        'ZSFilm Production is a Kolkata-based modelling agency and portfolio studio offering services for aspiring and professional models. Our focus is on helping talent present themselves through professional portfolios and creative visual storytelling.',
+    },
+    // Home Services
+    'home.services.kicker': { value: 'STUDIO CAPABILITIES' },
+    'home.services.headline': { value: 'WHAT WE DO' },
+    // Home Portfolio
+    'home.portfolio.kicker': { value: 'VISUAL ARCHIVE' },
+    'home.portfolio.headline': { value: 'SELECTED WORK' },
+    'home.portfolio.sub': {
+      value: 'A visual exploration of fashion, creativity and individuality.',
+    },
+    // Home Casting
+    'home.casting.kicker': { value: 'CASTING & AUDITIONS' },
+    'home.casting.headline': { value: 'YOUR NEXT\nCHAPTER\nSTARTS HERE.' },
+    'home.casting.body': {
+      value:
+        'Interested in modelling or building your professional portfolio? Introduce yourself to ZSFilm Production.',
+    },
+    // Home Reviews
+    'home.reviews.kicker': { value: 'SUPPLIED LISTING FEEDBACK' },
+    'home.reviews.note': {
+      value:
+        'The excerpts below are paraphrased summaries of selected customer feedback from the supplied business listing and are not presented as verified first-party testimonials or a complete record of every review.',
+    },
+    // Home Contact
+    'home.contact.kicker': { value: 'VISIT THE STUDIO' },
+    'home.contact.headline': { value: "LET'S CREATE\nSOMETHING\nEXTRAORDINARY." },
+    // About Page
+    'about.header.kicker': { value: 'ABOUT ZSFILM PRODUCTION' },
+    'about.header.headline': { value: 'EVERY FACE HAS A STORY.' },
+    'about.header.body': {
+      value:
+        'ZSFilm Production is a Kolkata-based modelling agency and modelling portfolio studio located in Regent Park. We work with aspiring and professional models to create disciplined portfolios and support modelling enquiries with creative visual storytelling.',
+    },
+    'about.identity.kicker': { value: 'STUDIO IDENTITY' },
+    'about.identity.headline': { value: 'BUILT FOR CLARITY, DISCIPLINE & VISUAL PRESENCE.' },
+    'about.identity.body1': {
+      value:
+        'Based at 82, Regent Place, Regent Park, Kolkata, our studio approaches modelling portfolios with an editorial lens. Rather than overcrowded templates or over-edited visuals, we focus on clean silhouettes, strong portraiture, and natural poise.',
+    },
+    'about.identity.body2': {
+      value:
+        'Whether you are preparing your first portfolio or updating your lookbook for new modelling enquiries, our team works closely with each individual to plan styling, lighting, and frame selection.',
+    },
+    'about.pillars.kicker': { value: 'OUR APPROACH & TEAM' },
+    'about.pillars.headline': { value: 'HOW WE WORK' },
+    'about.pillars.sub': {
+      value:
+        'Our studio team brings together photography direction, portfolio curation, and talent coordination under one roof in South Kolkata.',
+    },
+    'about.cta.kicker': { value: 'REGENT PARK · KOLKATA' },
+    'about.cta.headline': { value: 'READY TO START YOUR PORTFOLIO?' },
+    // Models Page
+    'models.header.kicker': { value: 'TALENT DIRECTORY' },
+    'models.header.headline': { value: 'MODELS' },
+    'models.header.body': {
+      value:
+        'Browse consent-verified modelling profiles across Men, Women, and New Faces. Private contact information is never published publicly.',
+    },
+    // Services Page
+    'services.header.kicker': { value: 'WHAT WE DO' },
+    'services.header.headline': { value: 'SERVICES' },
+    'services.header.body': {
+      value:
+        'Focused modelling agency and portfolio photography services delivered from our studio in Regent Park, Kolkata.',
+    },
+    // Portfolio Page
+    'portfolio.header.kicker': { value: 'SELECTED WORK' },
+    'portfolio.header.headline': { value: 'PORTFOLIO' },
+    'portfolio.header.body': {
+      value:
+        'A visual exploration of fashion, creativity and individuality. Tap any frame to inspect full-screen in our editorial lightbox.',
+    },
+    // Casting Page
+    'casting.hero.kicker': { value: 'CASTING & AUDITIONS' },
+    'casting.hero.headline': { value: 'YOUR NEXT CHAPTER STARTS HERE.' },
+    'casting.hero.body': {
+      value:
+        'Interested in modelling or building your professional portfolio? Review verified open casting notices below or introduce yourself through our private model application workflow.',
+    },
+    'casting.listings.kicker': { value: 'VERIFIED NOTICES' },
+    'casting.listings.headline': { value: 'OPEN CASTING CALLS' },
+    // Contact Page
+    'contact.header.kicker': { value: 'CONTACT & STUDIO LOCATION' },
+    'contact.header.headline': { value: "LET'S CREATE SOMETHING EXTRAORDINARY." },
+  },
+  images: {
+    'home.hero.model': {
+      url: MEDIA_ASSETS.heroModel,
+      alt: 'Editorial fashion model in tailored black suit overlapping ZSFILM wordmark',
+      focalX: 50,
+      focalY: 100,
+      opacity: 100,
+      objectFit: 'contain',
+      alignment: 'center',
+      optional: false,
+    },
+    'home.cat.men': {
+      url: MEDIA_ASSETS.menEditorial,
+      alt: 'Male fashion model editorial portrait',
+      focalX: 50,
+      focalY: 20,
+      opacity: 100,
+      objectFit: 'cover',
+      alignment: 'center',
+      optional: false,
+    },
+    'home.cat.women': {
+      url: MEDIA_ASSETS.campaignPortrait,
+      alt: 'Female fashion model editorial portrait',
+      focalX: 50,
+      focalY: 20,
+      opacity: 100,
+      objectFit: 'cover',
+      alignment: 'center',
+      optional: false,
+    },
+    'home.cat.newfaces': {
+      url: MEDIA_ASSETS.newFacesEditorial,
+      alt: 'Emerging fashion model scouting portrait',
+      focalX: 50,
+      focalY: 20,
+      opacity: 100,
+      objectFit: 'cover',
+      alignment: 'center',
+      optional: false,
+    },
+    'home.campaign.portrait': {
+      url: MEDIA_ASSETS.campaignPortrait,
+      alt: 'Cinematic fashion model portrait for New Faces campaign',
+      focalX: 50,
+      focalY: 15,
+      opacity: 100,
+      objectFit: 'cover',
+      alignment: 'center',
+      optional: true,
+    },
+    'home.about.studio': {
+      url: MEDIA_ASSETS.studioBts,
+      alt: 'Behind-the-scenes photography session inside a fashion studio',
+      focalX: 50,
+      focalY: 50,
+      opacity: 100,
+      objectFit: 'cover',
+      alignment: 'center',
+      optional: true,
+    },
+    'home.casting.banner': {
+      url: MEDIA_ASSETS.castingBanner,
+      alt: 'Runway casting editorial photograph with overhead spotlights',
+      focalX: 50,
+      focalY: 50,
+      opacity: 100,
+      objectFit: 'cover',
+      alignment: 'center',
+      optional: true,
+    },
+    'about.identity.studio': {
+      url: MEDIA_ASSETS.studioBts,
+      alt: 'Behind-the-scenes photography setup inside ZSFilm Production studio',
+      focalX: 50,
+      focalY: 50,
+      opacity: 100,
+      objectFit: 'cover',
+      alignment: 'center',
+      optional: true,
+    },
+    'casting.hero.banner': {
+      url: MEDIA_ASSETS.castingBanner,
+      alt: 'High-fashion runway casting studio',
+      focalX: 50,
+      focalY: 50,
+      opacity: 100,
+      objectFit: 'cover',
+      alignment: 'center',
+      optional: true,
+    },
+  },
+};
+
+export const BUNDLED_MEDIA_ITEMS: MediaFileItem[] = [
+  {
+    id: 'bundled-hero-model',
+    name: 'Hero Editorial Model.jpg',
+    category: 'Hero Images',
+    url: MEDIA_ASSETS.heroModel,
+    mimeType: 'image/jpeg',
+    sizeBytes: 245760,
+    width: 1200,
+    height: 1600,
+    alt: 'Editorial fashion model in tailored black suit overlapping ZSFILM wordmark',
+    isBundled: true,
+  },
+  {
+    id: 'bundled-campaign-portrait',
+    name: 'Campaign Fashion Portrait.jpg',
+    category: 'Models',
+    url: MEDIA_ASSETS.campaignPortrait,
+    mimeType: 'image/jpeg',
+    sizeBytes: 215040,
+    width: 1200,
+    height: 1600,
+    alt: 'Cinematic fashion model portrait for New Faces campaign',
+    isBundled: true,
+  },
+  {
+    id: 'bundled-men-editorial',
+    name: 'Men Editorial Study.jpg',
+    category: 'Models',
+    url: MEDIA_ASSETS.menEditorial,
+    mimeType: 'image/jpeg',
+    sizeBytes: 198656,
+    width: 1200,
+    height: 1600,
+    alt: 'Male fashion model editorial portrait',
+    isBundled: true,
+  },
+  {
+    id: 'bundled-new-faces',
+    name: 'New Faces Scouting Portrait.jpg',
+    category: 'Portfolio',
+    url: MEDIA_ASSETS.newFacesEditorial,
+    mimeType: 'image/jpeg',
+    sizeBytes: 189440,
+    width: 1200,
+    height: 1600,
+    alt: 'Emerging fashion model scouting portrait',
+    isBundled: true,
+  },
+  {
+    id: 'bundled-studio-bts',
+    name: 'Regent Park Studio BTS.jpg',
+    category: 'Behind the Scenes',
+    url: MEDIA_ASSETS.studioBts,
+    mimeType: 'image/jpeg',
+    sizeBytes: 230400,
+    width: 1600,
+    height: 1067,
+    alt: 'Behind-the-scenes photography session inside ZSFilm studio',
+    isBundled: true,
+  },
+  {
+    id: 'bundled-casting-banner',
+    name: 'Casting Runway Banner.jpg',
+    category: 'Banners',
+    url: MEDIA_ASSETS.castingBanner,
+    mimeType: 'image/jpeg',
+    sizeBytes: 264192,
+    width: 1600,
+    height: 900,
+    alt: 'Runway casting editorial photograph with overhead spotlights',
+    isBundled: true,
+  },
+];
+
+/**
+ * Default promotional popup templates.
+ * All three ship strictly as Draft (enabled: false) so unapproved offers or casting claims
+ * never appear on the live public website until manually approved and activated by the admin.
+ */
+export const DEFAULT_POPUP_TEMPLATES: PromotionalPopup[] = [
+  {
+    id: 'template-editorial-split',
+    name: 'Luxury Editorial Offer (Template 1)',
+    template: 'editorial-split',
+    badgeText: 'SPECIAL OFFER',
+    heading: 'YOUR MODELLING JOURNEY STARTS HERE.',
+    subheading: 'Exclusive Portfolio Packages',
+    description:
+      'Book your editorial portfolio consultation at our Regent Park, Kolkata studio with guided direction and studio lighting.',
+    discountBadge: '',
+    promoCode: '',
+    ctaLabel: 'ENQUIRE ON WHATSAPP',
+    ctaLink: `https://wa.me/918910459607?text=${encodeURIComponent(DEFAULT_WHATSAPP_MESSAGE)}`,
+    imageUrl: MEDIA_ASSETS.campaignPortrait,
+    mobileImageUrl: MEDIA_ASSETS.campaignPortrait,
+    backgroundColor: '#080808',
+    textColor: '#FFFFFF',
+    dimension: 'wide',
+    showCountdown: false,
+    animation: 'scale',
+    showCloseButton: true,
+    enabled: false,
+    startDate: '',
+    startTime: '00:00',
+    endDate: '',
+    endTime: '23:59',
+    status: 'Draft',
+    triggerType: 'delay',
+    triggerDelaySeconds: 5,
+    triggerScrollPercent: 35,
+    deviceTarget: 'all',
+    targetPages: ['/'],
+    frequency: 'session',
+    priority: 1,
+    impressions: 0,
+    ctaClicks: 0,
+    dismissals: 0,
+  },
+  {
+    id: 'template-minimal-center',
+    name: 'Minimal Promotional Popup (Template 2)',
+    template: 'minimal-center',
+    badgeText: 'LIMITED TIME OFFER',
+    heading: '20% OFF',
+    subheading: 'Professional Portfolio Packages',
+    description:
+      'Configure your verified seasonal offer dates and terms in the admin panel before activating this promotional popup.',
+    discountBadge: '20% OFF',
+    promoCode: '',
+    ctaLabel: 'BOOK YOUR SESSION',
+    ctaLink: '/contact?service=Modelling+Portfolio+Services',
+    imageUrl: '',
+    mobileImageUrl: '',
+    backgroundColor: '#E5E4DF',
+    textColor: '#080808',
+    dimension: 'compact',
+    showCountdown: true,
+    animation: 'fade',
+    showCloseButton: true,
+    enabled: false,
+    startDate: '',
+    startTime: '00:00',
+    endDate: '',
+    endTime: '23:59',
+    status: 'Draft',
+    triggerType: 'delay',
+    triggerDelaySeconds: 8,
+    triggerScrollPercent: 40,
+    deviceTarget: 'all',
+    targetPages: ['all'],
+    frequency: 'daily',
+    priority: 2,
+    impressions: 0,
+    ctaClicks: 0,
+    dismissals: 0,
+  },
+  {
+    id: 'template-cinematic-campaign',
+    name: 'Cinematic Campaign Popup (Template 3)',
+    template: 'cinematic-campaign',
+    badgeText: 'NEW FACES WANTED',
+    heading: 'DISCOVER YOUR POTENTIAL',
+    subheading: 'ZSFilm Production · Regent Park, Kolkata',
+    description:
+      'Submit your private portfolio introduction when verified scouting campaigns are officially open.',
+    discountBadge: '',
+    promoCode: '',
+    ctaLabel: 'APPLY NOW',
+    ctaLink: '/apply',
+    imageUrl: MEDIA_ASSETS.castingBanner,
+    mobileImageUrl: MEDIA_ASSETS.newFacesEditorial,
+    backgroundColor: '#080808',
+    textColor: '#FFFFFF',
+    dimension: 'standard',
+    showCountdown: false,
+    animation: 'slide-up',
+    showCloseButton: true,
+    enabled: false,
+    startDate: '',
+    startTime: '00:00',
+    endDate: '',
+    endTime: '23:59',
+    status: 'Draft',
+    triggerType: 'scroll',
+    triggerDelaySeconds: 6,
+    triggerScrollPercent: 45,
+    deviceTarget: 'all',
+    targetPages: ['/', '/models', '/casting'],
+    frequency: 'session',
+    priority: 3,
+    impressions: 0,
+    ctaClicks: 0,
+    dismissals: 0,
+  },
+];
+
+/** Deep-clone helper for CMS config mutations */
+export function cloneCmsConfig(config: CmsSiteConfig): CmsSiteConfig {
+  return JSON.parse(JSON.stringify(config)) as CmsSiteConfig;
+}
+
+/** Merge a stored partial CMS config cleanly over DEFAULT_CMS_CONFIG without losing new keys */
+export function mergeWithDefaultCms(partial?: Partial<CmsSiteConfig> | null): CmsSiteConfig {
+  if (!partial) return cloneCmsConfig(DEFAULT_CMS_CONFIG);
+  const base = cloneCmsConfig(DEFAULT_CMS_CONFIG);
+
+  const storedSections = Array.isArray(partial.sections) ? partial.sections : [];
+  const storedSectionMap = new Map(storedSections.map((s) => [s.id, s]));
+  const mergedSections = base.sections.map((defSec) => {
+    const saved = storedSectionMap.get(defSec.id);
+    return saved ? { ...defSec, ...saved } : defSec;
+  });
+
+  return {
+    sections: mergedSections,
+    texts: { ...base.texts, ...(partial.texts ?? {}) },
+    images: { ...base.images, ...(partial.images ?? {}) },
+    navLabels: { ...base.navLabels, ...(partial.navLabels ?? {}) },
+    seo: {
+      home: { ...base.seo.home, ...(partial.seo?.home ?? {}) },
+      about: { ...base.seo.about, ...(partial.seo?.about ?? {}) },
+      models: { ...base.seo.models, ...(partial.seo?.models ?? {}) },
+      services: { ...base.seo.services, ...(partial.seo?.services ?? {}) },
+      portfolio: { ...base.seo.portfolio, ...(partial.seo?.portfolio ?? {}) },
+      casting: { ...base.seo.casting, ...(partial.seo?.casting ?? {}) },
+      contact: { ...base.seo.contact, ...(partial.seo?.contact ?? {}) },
+    },
+    updatedAt: partial.updatedAt,
+  };
+}

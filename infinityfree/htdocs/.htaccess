@@ -1,0 +1,43 @@
+# ============================================================================
+# ZSFilm Production — InfinityFree Apache Routing & Security Rules
+# Place this file inside: htdocs/.htaccess
+# ============================================================================
+
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Block direct HTTP access to sensitive configuration, SQL, env, and dotfiles
+<FilesMatch "(^config(\.example)?\.php$|\.(sql|env|ini|log|sh|md|bak)$|^\.)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Enforce HTTPS in production (InfinityFree Free SSL)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP_HOST} !^localhost [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Allow real PHP API endpoints and uploaded media files to pass through directly
+  RewriteCond %{REQUEST_URI} ^/api/ [NC,OR]
+  RewriteCond %{REQUEST_URI} ^/uploads/ [NC]
+  RewriteRule ^ - [L]
+
+  # Serve existing static assets (JS, CSS, images, fonts) directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA Fallback: route all React Router URLs (/about, /models, /admin, etc.) to index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
